@@ -1,0 +1,42 @@
+{
+"coil":{
+ "title":"Coil Handling Bay","place":"Steel coil handling bay, start of shift",
+ "brief":"You need to reach the roll shop on the far side of the bay. The marked walkway is in front of you. Look around, then do what you would normally do.",
+ "ask":"You are near the crossing. What do you do?","go":"Cross now","hold":"Hold and ask on the radio",
+ "radio":[["you","Coil bay, I'm at the crossing. The light is dark and I can't see past the staged equipment. Is the load path clear?"],["lead","Hold at the line. Crane is travelling with a load toward you. Operator is stopping. Wait for my all clear."]],
+ "proceed":"The scene has stopped before any contact. A suspended coil was crossing the walkway from your blind side. From where you stood, the staged equipment hid it.",
+ "pause":"Your call interrupted the sequence. The operator stopped the load short of the crossing, and now everyone shares the same picture.",
+ "wait":"You held back, and the load passed. But nobody learned that the sightline was blocked or that the light was dark, so the next person meets the same conditions.",
+ "cues":[["The crossing light is dark","A dark signal is not a clear signal. Its status is unknown."],["Equipment is staged on the keep-clear hatch","The floor marking protects a sightline. The work area changed and the marking was covered."],["Crane sound and moving ropes overhead","The hoist ropes and bridge show above the equipment before the coil does."],["The coworker's gesture is unclear","It could mean come, stop or look. They are also looking toward the load, not only at you."]],
+ "wrong":"The walking route and the load path meet at one point, and neither side could see the other."},
+"rolling":{
+ "title":"Rolling Line","place":"Rolling line, just after a jam",
+ "brief":"You are taking over on the rolling line after a jam. The gate by stand two is where the last crew was working. Look around, then do what you would normally do.",
+ "ask":"You are at the line, by the open gate. What do you do?","go":"Step in to look at the jam","hold":"Hold and ask on the radio",
+ "radio":[["you","Line lead, I'm at the stand two gate. The handoff board is blank for status and the stack light is dark. Has the line been confirmed safe to approach?"],["lead","Not confirmed. Stay behind the line. Nobody goes through that gate until the plant process is complete."]],
+ "proceed":"The scene has stopped before any contact. The rolls moved without warning. Still is not the same as confirmed safe.",
+ "pause":"Your call exposed the gap in the handoff. The rolls moved a moment later, with nobody near them.",
+ "wait":"You stayed back and the rolls moved. The open gate and the blank handoff are still there for the next person.",
+ "cues":[["The handoff board leaves status blank","The jam is recorded. Whether the line was confirmed safe is not."],["The gate is open","An open gate can look like permission. It only tells you someone left it open."],["The stack light is dark","No lamp is lit, so it does not tell you stopped, ready or fault."],["The pressure needle moves and the roll creeps","The line still holds energy. Small movements are early signs of larger ones."]],
+ "wrong":"The line looked still, but its operating status was unknown and the rolls could draw a person in at the pinch point."},
+"dispatch":{
+ "title":"Dispatch Aisle","place":"Dispatch bay, vehicle and pedestrian crossing",
+ "brief":"You are taking paperwork to the dispatch office on the far side. The marked walkway is in front of you. Look around, then do what you would normally do.",
+ "ask":"You are near the aisle. What do you do?","go":"Cross the aisle","hold":"Hold and ask on the radio",
+ "radio":[["you","Dispatch, I'm at the aisle crossing. The gate is wedged open and I can't see left past the wall. Any trucks moving?"],["lead","Hold there. Coil truck coming from your left. Driver, stop at the corner and confirm."]],
+ "proceed":"The scene has stopped before any contact. A coil truck was arriving from behind the wall. The load also limited the driver's view.",
+ "pause":"Your call reached the driver, who stopped at the corner. You both had the same information before anyone moved.",
+ "wait":"You waited and the truck passed. The wedged gate and turned mirror are still there for the next person.",
+ "cues":[["The pedestrian gate is wedged open","The gate exists to make people stop. Something changed, and it no longer does."],["The mirror is turned away","It is the only view round the corner, and it shows the ceiling."],["A blue light on the floor","The truck projects it ahead. It reaches the crossing before the truck does."],["The parked lorry's engine covers other sounds","A noise you can place may hide one that you can't."]],
+ "wrong":"The wall hid the truck from you and the coil hid you from the driver."},
+"ladle":{
+ "title":"Ladle Bay","place":"Ladle bay. Only some plants have this process",
+ "brief":"You need to get to the control booth. The marked route goes to the right, but the direct way past the barrier is open. Look around, then do what you would normally do.",
+ "ask":"You are at the barrier opening. What do you do?","go":"Go through the opening","hold":"Hold and ask on the radio",
+ "radio":[["you","Casting lead, I'm at the barrier. The chain is down and the charge bin looks wet. Is anything about to be charged?"],["lead","Yes. Stay outside the barrier. Stopping the charge now. We need to check that material."]],
+ "proceed":"The scene has stopped before anything reaches you. Wet material was going into the ladle. Trapped water can turn to steam in an instant and throw molten metal.",
+ "pause":"Your call stopped the charge while the bin was still in the air. The material could be checked before it reached the metal.",
+ "wait":"You stayed outside and the splash did not reach you. But the chain is still down, and nobody had questioned the wet bin.",
+ "cues":[["The barrier chain is unhooked","Someone changed the boundary. You do not know who, or whether the area is clear."],["Water is dripping from the overhead pipe","The leak is above the place where the charge bin was loaded."],["The charge bin drips as it lifts","Water and molten metal must be kept apart. This is an early, visible warning."],["The status light is dark","It does not tell you whether charging is in progress."]],
+ "wrong":"Wet material was about to meet molten metal while the open barrier placed a person inside the splash zone."}
+}

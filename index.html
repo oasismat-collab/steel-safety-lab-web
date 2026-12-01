@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Steel Safety Scenario Lab</title>
+<style>
+html,body{margin:0;height:100%;background:#10161a;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#e8eef0}
+canvas{display:block}
+#gate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:6vmin;background:linear-gradient(to top,rgba(9,13,16,.92) 0,rgba(9,13,16,.55) 45%,rgba(9,13,16,.15) 100%);gap:14px;pointer-events:none}
+#gate>*{pointer-events:auto;max-width:640px}
+#gate h1{margin:0;font-size:clamp(28px,4.6vw,54px);line-height:1.05;letter-spacing:-.02em;font-weight:700}
+#gate p{margin:0;color:#b8c6cb;font-size:16px;line-height:1.5}
+#btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:600 16px system-ui;padding:13px 20px;border-radius:6px;border:1px solid #3c4a51;background:#1b252b;color:#e8eef0;cursor:pointer}
+button.p{background:#f2b61c;color:#14181a;border-color:#f2b61c}button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px}
+#hint{position:fixed;left:16px;bottom:12px;font-size:13px;color:#cfdadd;background:rgba(9,13,16,.6);padding:6px 10px;border-radius:5px;display:none}
+#menu{position:fixed;right:14px;top:12px;display:none}
+#err{color:#ffb09a;font-size:14px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head><body>
+<div id="gate"><h1>Steel Safety Scenario Lab</h1><p>Walk into a routine shift, read the conditions, and decide. Four scenarios for Meta Quest, with an overhead replay of each one. This is hazard-recognition practice. It does not replace your plant's procedures or training.</p>
+<div id="btns"><button id="vr" class="p" disabled>Enter VR</button><button id="ar" disabled>Tabletop replay (passthrough)</button><button id="flat">Run on this screen</button></div><div id="err"></div></div>
+<button id="menu">Menu</button><div id="hint">Drag to look. W A S D to walk. R for radio. Esc for menu.</div>
+<script type="module" src="src/main.js?v=202612011803"></script></body></html>

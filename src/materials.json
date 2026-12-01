@@ -1,0 +1,303 @@
+{
+"hr": {
+"color": "#ffffff",
+"tex": "hrcoil",
+"metal": 0.75,
+"rough": 0.45
+},
+"hot": {
+"color": "#ff4a12",
+"tex": "hot",
+"metal": 0,
+"rough": 1,
+"emit": 2.2
+},
+"concrete": {
+"color": "#ffffff",
+"tex": "concrete",
+"metal": 0,
+"rough": 0.8
+},
+"block": {
+"color": "#8d857c",
+"tex": "block",
+"metal": 0,
+"rough": 0.9
+},
+"block_grey": {
+"color": "#6f6b66",
+"tex": "block",
+"metal": 0,
+"rough": 0.85
+},
+"clad": {
+"color": "#8a8f8e",
+"tex": "clad",
+"metal": 0.15,
+"rough": 0.6
+},
+"roof": {
+"color": "#4c5052",
+"tex": "clad",
+"metal": 0.0,
+"rough": 0.6
+},
+"struct": {
+"color": "#46545a",
+"tex": "paint",
+"metal": 0,
+"rough": 0.5
+},
+"yellow": {
+"color": "#e8a90c",
+"tex": "paint",
+"metal": 0,
+"rough": 0.45
+},
+"orange": {
+"color": "#d9541e",
+"tex": "paint",
+"metal": 0,
+"rough": 0.45
+},
+"blue": {
+"color": "#1f5f96",
+"tex": "paint",
+"metal": 0,
+"rough": 0.45
+},
+"green": {
+"color": "#2c7a4b",
+"tex": "paint",
+"metal": 0,
+"rough": 0.5
+},
+"grey": {
+"color": "#8b9297",
+"tex": "paint",
+"metal": 0,
+"rough": 0.5
+},
+"dark": {
+"color": "#2d3236",
+"tex": "paint",
+"metal": 0,
+"rough": 0.5
+},
+"red": {
+"color": "#b3221d",
+"tex": "paint",
+"metal": 0,
+"rough": 0.45
+},
+"white": {
+"color": "#dfe2e2",
+"tex": "paint",
+"metal": 0,
+"rough": 0.5
+},
+"steel": {
+"color": "#e6ebf0",
+"tex": "steel",
+"metal": 0.85,
+"rough": 0.35
+},
+"steel_dark": {
+"color": "#6d7378",
+"tex": "steel",
+"metal": 0.8,
+"rough": 0.45
+},
+"coiledge": {
+"color": "#cfd5da",
+"tex": "coiledge",
+"metal": 0.7,
+"rough": 0.45
+},
+"rust": {
+"color": "#ffffff",
+"tex": "rust",
+"metal": 0.2,
+"rough": 0.75
+},
+"wood": {
+"color": "#ffffff",
+"tex": "wood",
+"metal": 0,
+"rough": 0.85
+},
+"hazard": {
+"color": "#ffffff",
+"tex": "hazard",
+"metal": 0,
+"rough": 0.55
+},
+"rubber": {
+"color": "#1b1c1d",
+"tex": "",
+"metal": 0,
+"rough": 0.85
+},
+"plastic": {
+"color": "#17191b",
+"tex": "",
+"metal": 0,
+"rough": 0.45
+},
+"glass": {
+"color": "#9fc3cf",
+"tex": "",
+"metal": 0,
+"rough": 0.08,
+"alpha": 0.28
+},
+"curtain": {
+"color": "#c9dfe0",
+"tex": "",
+"metal": 0,
+"rough": 0.2,
+"alpha": 0.35
+},
+"tarp": {
+"color": "#2b5a73",
+"tex": "",
+"metal": 0,
+"rough": 0.7
+},
+"wrap": {
+"color": "#b9c2c8",
+"tex": "steel",
+"metal": 0.95,
+"rough": 0.28
+},
+"lamp": {
+"color": "#ffc98a",
+"tex": "",
+"metal": 0,
+"rough": 1,
+"emit": 6
+},
+"sky": {
+"color": "#8fa3b3",
+"tex": "",
+"metal": 0,
+"rough": 1,
+"emit": 0.9
+},
+"mark_yellow": {
+"color": "#e9b412",
+"tex": "floorpaint",
+"metal": 0,
+"rough": 0.6
+},
+"mark_white": {
+"color": "#d9dad6",
+"tex": "floorpaint",
+"metal": 0,
+"rough": 0.6
+},
+"mark_green": {
+"color": "#2f7d54",
+"tex": "floorpaint",
+"metal": 0,
+"rough": 0.6
+},
+"mark_red": {
+"color": "#b02a20",
+"tex": "floorpaint",
+"metal": 0,
+"rough": 0.6
+},
+"hivis": {
+"color": "#d8e021",
+"tex": "",
+"metal": 0,
+"rough": 0.8
+},
+"hivis_o": {
+"color": "#f0641a",
+"tex": "",
+"metal": 0,
+"rough": 0.8
+},
+"reflect": {
+"color": "#dfe4e6",
+"tex": "",
+"metal": 0.3,
+"rough": 0.3
+},
+"navy": {
+"color": "#27344a",
+"tex": "",
+"metal": 0,
+"rough": 0.9
+},
+"skin": {
+"color": "#b98263",
+"tex": "",
+"metal": 0,
+"rough": 0.6
+},
+"glove": {
+"color": "#3c4248",
+"tex": "",
+"metal": 0,
+"rough": 0.9
+},
+"boot": {
+"color": "#2a211b",
+"tex": "",
+"metal": 0,
+"rough": 0.7
+},
+"hat": {
+"color": "#f2f3f0",
+"tex": "",
+"metal": 0,
+"rough": 0.3
+},
+"visor": {
+"color": "#1b232a",
+"tex": "",
+"metal": 0.2,
+"rough": 0.1
+},
+"molten": {
+"color": "#ffffff",
+"tex": "molten",
+"metal": 0,
+"rough": 1,
+"emit": 5
+},
+"refract": {
+"color": "#7d5f4c",
+"tex": "block",
+"metal": 0,
+"rough": 0.95
+},
+"char": {
+"color": "#8a7668",
+"tex": "rust",
+"metal": 0.2,
+"rough": 0.8
+},
+"water": {
+"color": "#20282c",
+"tex": "",
+"metal": 0.0,
+"rough": 0.03,
+"alpha": 0.6
+},
+"lens_off": {
+"color": "#26302a",
+"tex": "",
+"metal": 0,
+"rough": 0.15
+},
+"silver": {
+"color": "#b8bcc0",
+"tex": "",
+"metal": 0.75,
+"rough": 0.38
+}
+}
