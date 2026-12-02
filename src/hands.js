@@ -1,7 +1,7 @@
 // Hands: gloved hands driven by controllers or by the headset's hand tracking. Touch, press, pick up, throw.
 import * as THREE from 'three';
-import * as AU from './audio.js?v=202612011803';
-import {sign} from './ui.js?v=202612011803';
+import * as AU from './audio.js?v=202612012226';
+import {sign} from './ui.js?v=202612012226';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),{clamp,lerp}=THREE.MathUtils,E=(x,y,z)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z));
 const F=['thumb','index-finger','middle-finger','ring-finger','pinky-finger'];
 // rest shape in the wrist frame, right hand (-z fingers, +y back of hand, thumb at -x). Mirrored in x for the left.

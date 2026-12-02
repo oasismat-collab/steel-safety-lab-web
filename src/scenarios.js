@@ -1,7 +1,7 @@
 // Every actor is a pure function of (T, branch), so the overhead replay re-runs exactly what happened.
 import * as THREE from 'three';
-import {blob,label,sign} from './assets_ui.js?v=202612011803';
-import * as AU from './audio.js?v=202612011803';
+import {blob,label,sign} from './assets_ui.js?v=202612012226';
+import * as AU from './audio.js?v=202612012226';
 const {clamp,lerp,smoothstep}=THREE.MathUtils; const ss=(t,a,b)=>smoothstep(t,a,b);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const lampMat=(c)=>new THREE.MeshBasicMaterial({color:c});

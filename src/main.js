@@ -1,11 +1,11 @@
 import * as THREE from 'three';
-import * as AS from './assets.js?v=202612011803';import * as AU from './audio.js?v=202612011803';import * as LOG from './log.js?v=202612011803';
-import {Panel,label} from './ui.js?v=202612011803';import {SCENARIOS} from './scenarios.js?v=202612011803';import {makeHands} from './hands.js?v=202612011803';
+import * as AS from './assets.js?v=202612012226';import * as AU from './audio.js?v=202612012226';import * as LOG from './log.js?v=202612012226';
+import {Panel,label} from './ui.js?v=202612012226';import {SCENARIOS} from './scenarios.js?v=202612012226';import {makeHands} from './hands.js?v=202612012226';import {makeHaze} from './haze.js?v=202612012226';
 const Q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),UP=V(0,1,0);
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:Q.has('shot')});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);R.toneMapping=THREE.AgXToneMapping;R.toneMappingExposure=1.25;R.xr.enabled=true;R.xr.setReferenceSpaceType('local-floor');R.localClippingEnabled=true;document.body.prepend(R.domElement);
-const scene=new THREE.Scene(),BG=new THREE.Color(0x2a2826);scene.background=BG;scene.fog=new THREE.FogExp2(0x3a322b,.011);
+const scene=new THREE.Scene(),BG=new THREE.Color(0x1b1916);scene.background=BG;const FOG=.019;scene.fog=new THREE.FogExp2(0x2b2620,FOG);const HAZE=makeHaze(scene);
 const cam=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.06,140),rig=new THREE.Group();rig.add(cam);scene.add(rig);cam.position.set(0,1.65,0);
 const LINES=await fetch('src/lines.json').then(r=>r.json());await AS.init(R);
 const WORKER=await AS.load('worker',{lightmap:false}),PROPS=await AS.load('props',{lightmap:false});
@@ -36,7 +36,7 @@ let enterId=0;
 async function enter(def){const my=++enterId;
   const A=await AS.load(def.model);if(my!==enterId){AS.disposeAsset(A);throw new Cancel();}if(S){Object.values(S.snd).forEach(e=>e.stop());scene.remove(S.root);AS.disposeAsset(S.A);S=null;}const root=new THREE.Group();root.add(A.root);scene.add(root);
   S={def,A,N:A.N,root,snd:{},T:0,branch:'observe',speed:1,live:true,figure:()=>{const f=figure();root.add(f.root);return f;}};
-  def.setup(S);S.T=def.t0;def.pose(S,def.t0,'observe');const env=await AS.bakeEnv(scene,A,def.probe,def.envI||2.3);HANDS.enter(S);AS.setEnv(WORKER,env);AS.setEnv(PROPS,env);
+  def.setup(S);S.T=def.t0;def.pose(S,def.t0,'observe');const env=await AS.bakeEnv(scene,A,def.probe,def.envI||2.3);HANDS.enter(S);await HAZE.enter(def.model,root,def.haze||1);AS.setEnv(WORKER,env);AS.setEnv(PROPS,env);
   await R.compileAsync(scene,cam).catch(()=>{});
 }
 // ---- placement ----
@@ -52,7 +52,7 @@ let mode='flat';
 async function menu(){const id=++runId;try{await menuBody(id);}catch(e){if(!(e instanceof Cancel))failed(e,SCENARIOS[0]);}}
 async function menuBody(id){for(const p of[panel,side,cap])p.hide();clearReplay();
   if(!S||S.def!==SCENARIOS[0]){await fade(1);rig.scale.setScalar(1);await enter(SCENARIOS[0]);}
-  cutaway(null);S.T=0;S.branch='observe';S.speed=0;S.live=true;tintTo=0;scene.fog.density=mode==='ar'?0:.011;rig.scale.setScalar(1);
+  cutaway(null);S.T=0;S.branch='observe';S.speed=0;S.live=true;tintTo=0;scene.fog.density=mode==='ar'?0:FOG;rig.scale.setScalar(1);
   if(mode==='ar'){S.root.visible=false;scene.background=null;}else{S.root.visible=true;scene.background=BG;}
   place(0,7.6,0);AU.ambience(.25);await fade(0);
   const c=await ask(panel,{kicker:`Session ${LOG.session}`,title:mode==='ar'?'Tabletop replay':'Steel Safety Scenario Lab',body:mode==='ar'?'Pick a scenario to see the overhead replay as a model in your room.':'Pick a scenario.',list:true,small:true,
@@ -68,7 +68,7 @@ function leave(){if(!S||(flat()&&$('gate').style.display!=='none'))return;resolv
 let pending=null;const decide=v=>{if(pending){const p=pending;pending=null;p(v);}};
 // ---- scenario ----
 async function play(def){const id=++runId,L=LINES[def.key],alive=()=>{if(id!==runId)throw new Cancel();};
-  panel.hide();await fade(1);alive();await enter(def);alive();scene.fog.density=.011;rig.scale.setScalar(1);cutaway(null);S.speed=0;
+  panel.hide();await fade(1);alive();await enter(def);alive();scene.fog.density=FOG;rig.scale.setScalar(1);cutaway(null);S.speed=0;
   place(def.start.x,def.start.z,0);await sleep(.3);await fade(0);AU.ambience(.5);
   AU.say(def.key+'_brief');
   const b=await ask(panel,{kicker:L.place,title:L.title,body:L.brief+'\n\nWalk over the red line to go. '+(mode==='vr'?'To call, lift the radio from your chest to your mouth, or press A or X.':'Press R, or use the prompt, to call on the radio.')+'',buttons:[{id:'go',label:'Start',primary:true},{id:'menu',label:'Menu'}]},{dist:1.6});alive();panel.hide();AU.hush();if(b==='menu')return menu();
@@ -169,7 +169,7 @@ addEventListener('resize',()=>{if(R.xr.isPresenting)return;R.setSize(innerWidth,
 let last=0;function step(dt){clock+=dt;
   fadeV+=THREE.MathUtils.clamp(fadeTo-fadeV,-dt*3.6,dt*3.6);tint+=THREE.MathUtils.clamp(tintTo-tint,-dt*2,dt*2);veil.visible=fadeV>.004||tint>.004;veil.material.color.setRGB(tint*.02*(1-fadeV),tint*.16*(1-fadeV),tint*.3*(1-fadeV));veil.material.opacity=Math.max(fadeV,tint);
   HANDS.update(dt,{show:mode==='vr'&&!!S&&!RP});if(R.xr.isPresenting)xrInput(dt);else{cam.rotation.set(pitchDesk,yawDesk,0,'YXZ');layoutFlat();const sx=(keys.KeyD?1:0)-(keys.KeyA?1:0),sz=(keys.KeyS?1:0)-(keys.KeyW?1:0);if(sx||sz)walk(sx,sz,dt);}
-  cam.updateMatrixWorld(true);headWorld();AU.listener(headW,dirW);
+  cam.updateMatrixWorld(true);headWorld();AU.listener(headW,dirW);HAZE.update(clock,headW,!!S&&scene.fog.density>0&&mode!=='ar'&&!RP,R.xr.isPresenting?1.6:R.getPixelRatio());
   if(S){if(RP?.play){const e=endT(S.def,RP.b);RP.T=Math.min(RP.T+dt*(RP.slow?.4:1),e);replayPose(RP.T,RP.b);RP.hold=(RP.T>=e)?(RP.hold||0)+dt:0;if(RP.hold>4){RP.T=Math.max(0,e-12);RP.hold=0;}RP.pins.forEach(p=>{const k=(p.userData.big?1.75+.15*Math.sin(clock*5):1)*RP.k*1.0;p.scale.set(k,k,1);});}
     else if(S.speed>0){S.T+=dt*S.speed;S.def.pose(S,S.T,S.branch);
       if(S.branch==='observe'&&S.gaze)S.def.cuePos.forEach((c,i)=>{const d=c.clone().sub(headW).normalize().dot(dirW);if(d>.97){S.gaze[i].t+=dt;S.gaze[i].first??=S.T-S.def.t0;}});}}
@@ -185,4 +185,4 @@ $('flat').onclick=async()=>{await AU.start();mode='flat';$('gate').style.display
 if(navigator.xr){navigator.xr.isSessionSupported('immersive-vr').then(o=>$('vr').disabled=!o);navigator.xr.isSessionSupported('immersive-ar').then(o=>$('ar').disabled=!o);}else $('err').textContent='';
 if(!navigator.xr||!isSecureContext)$('err').textContent='VR needs a headset browser and an https or localhost address. You can still run it on this screen.';
 try{await enter(SCENARIOS[0]);S.speed=0;place(0,7.6,0);fadeTo=0;}catch(e){console.error(e);$('err').textContent='Load failed: '+e.message;}
-window.__lab={get S(){return S},get RP(){return RP},click,rig,cam,R,scene,SCENARIOS,panel,side,cap,step,LOG,set yaw(v){yawDesk=v},set pitch(v){pitchDesk=v},get runId(){return runId},decide,HANDS,get mode(){return mode}};
+window.__lab={get S(){return S},get RP(){return RP},click,rig,cam,R,scene,SCENARIOS,panel,side,cap,step,LOG,set yaw(v){yawDesk=v},set pitch(v){pitchDesk=v},get runId(){return runId},decide,HANDS,HAZE,get mode(){return mode}};
